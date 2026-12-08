@@ -24,6 +24,30 @@
           "value": "互补方程确定正整数的有序划分。该猜想问的是，在下标模 3 余 1 选出的子数列中，两种可能的取值各以什么比例出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The index N=0 is harmless for atTop convergence. The initial value b(0)=1 fixes the intended recurrence. The finite sampling range in the source is experimental evidence for the infinite limit.",
+        "correspondence": {
+          "conclusion": "The prefix fraction of indices i<N with b(3i+1)=4i+2 converges to the real number 2/5 as N tends to infinity.",
+          "correspondence": "The English manuscript, Chinese publication content, and frozen Lean target express the same hypotheses, selected subsequence and limit. The zero-based formula agrees with §7.4 after shifting Mathematica list positions by one.",
+          "definitions": "Section 1, p. 2 defines zero-indexed increasing complementary sequences in the positive integers. Section 5/Theorem 17 gives sᵢ=b₃ᵢ₊₁ and the lower and upper values.",
+          "hypotheses": "The two strictly increasing positive-valued sequences partition the positive integers and satisfy b(0)=1 and a(n)=b(n)+b(2n) at all natural indices.",
+          "reviewer": "site-review-Kn9lIQ_V7u9BvCxHGKVjFIvPaqVybHcw7zNwZKESK74",
+          "scope": "Full Conjecture 19 of the printed paper. Conjecture 18 concerns the adjacent-index gap set of the same branch and has a separate target.",
+          "source_statement": "Journal of Integer Sequences 24 (2021), Article 21.3.3, §5, printed p. 15, equation (16) and Conjecture 19: “The limiting proportion of sᵢ’s of the form 4i + 2 is 2/5.”"
+        },
+        "dependencies": "The target uses the pinned Mathlib environment. The direct proof uses Target and Mathlib. Fixed TrureTuring revision 0f32282effa807a75103fd2a4049cebab2bf2f71 contains results for Conjectures 14–16 and 20, which concern different equations or conclusions.",
+        "domains": "Natural indices including zero, positive natural values, strictly increasing complementary sequences and a real prefix proportion.",
+        "evidence": {
+          "audit_sha256": "3031d6a954f9b7fe5baef204fc192920e54907d3dd052f590fb07286b16883ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50e8e43cd8fd5a532398056ee79c7eb592c6a634db23ea53e472633ced080c8a"
+        },
+        "nonvacuity": "The independently compiled direct proof constructs an explicit model satisfying every ComplementarySolution field, and proves that every solution has the same b.",
+        "preparer": "site-publication-8ecfa9a3d5dfd1d1afb5ff9541c344b5300d9fda",
+        "reviewer": "site-review-Kn9lIQ_V7u9BvCxHGKVjFIvPaqVybHcw7zNwZKESK74",
+        "source_sha256": "84fef58be2a1533358ad605037e637e7cd88633a78a629e3c287519a5c08ec1e",
+        "target_digest": "21d11da368938e0caac257d44818917cd8699d28386ced88327a74fd07e88ab2"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "8ecfa9a3d5dfd1d1afb5ff9541c344b5300d9fda",
         "sha256": "84fef58be2a1533358ad605037e637e7cd88633a78a629e3c287519a5c08ec1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21d11da368938e0caac257d44818917cd8699d28386ced88327a74fd07e88ab2"
     }
   }
