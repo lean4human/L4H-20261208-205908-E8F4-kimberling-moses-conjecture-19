@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205908-E8F4-kimberling-moses-conjecture-19",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ be strictly increasing sequences whose ranges partition the positive integers. Suppose $b(0)=1$ and\n$$\na(n)=b(n)+b(2n) \\qquad (n\\ge 0).\n$$\nPut $s_i=b(3i+1)$ for $i\\ge 0$. Theorem 17 gives $4i+2\\le s_i\\le 4i+3$. Kimberling and Moses conjecture the following limit for the proportion of lower-branch terms.\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{i\\in\\{0,\\ldots,N-1\\}:s_i=4i+2\\}}{N}\n=\\frac25.\n$$",
+          "title": "Kimberling–Moses Conjecture 19 on the limiting proportion of lower-branch terms",
+          "value": "The equation determines an ordered partition into complementary sequences. The conjecture asks how often each of the two possible values occurs in the subsequence selected by indices congruent to 1 modulo 3."
+        },
+        "zh": {
+          "statement": "设 $a,b:\\mathbb{N}_0\\to\\mathbb{Z}_{>0}$ 为两条严格递增的数列，其值域划分正整数。设 $b(0)=1$，且\n$$\na(n)=b(n)+b(2n) \\qquad (n\\ge 0).\n$$\n对 $i\\ge 0$，令 $s_i=b(3i+1)$。原文定理 17 给出 $4i+2\\le s_i\\le 4i+3$。Kimberling 与 Moses 对下分支项的比例提出了如下极限猜想。\n$$\n\\lim_{N\\to\\infty}\\frac{\\#\\{i\\in\\{0,\\ldots,N-1\\}:s_i=4i+2\\}}{N}\n=\\frac25.\n$$",
+          "title": "关于下分支项极限比例的 Kimberling–Moses 猜想 19",
+          "value": "互补方程确定正整数的有序划分。该猜想问的是，在下标模 3 余 1 选出的子数列中，两种可能的取值各以什么比例出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§5, printed p. 15, equation (16) and Conjecture 19. The equation and Theorem 17 appear on pp. 12–13.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the limiting-proportion conjecture. Their Theorem 17 gives the two possible values of the selected terms, using bounds from Ilya Bogdanov's 2019 MathOverflow answer.",
+        "revision": "8ecfa9a3d5dfd1d1afb5ff9541c344b5300d9fda",
+        "sha256": "84fef58be2a1533358ad605037e637e7cd88633a78a629e3c287519a5c08ec1e"
+      },
+      "state": "preparing",
+      "target_digest": "21d11da368938e0caac257d44818917cd8699d28386ced88327a74fd07e88ab2"
+    }
+  }
 }
