@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is a valid index and is excluded as a value. Coverage is required for every positive natural.",
+      "clause": "complementary-sequences",
+      "conclusion": "The hypotheses in the source and Lean agree for every pair of sequences to which the conjecture refers.",
+      "definitions": "Section 1, p. 2 defines increasing enumerations of complementary subsets of the positive integers. The six fields give exactly this condition, with positivity excluding zero from both ranges.",
+      "dependencies": "Nat, StrictMono, Set.range and Set.union.",
+      "hypotheses": "One pair of infinite increasing sequences partitions the positive integers, through disjointness and coverage of every positive value.",
+      "nonvacuity": "The explicit modelA/modelB in the independently compiled proof supplies a complementary solution.",
+      "quantifiers": "The universal variables a and b have domain Nat, including zero. Positivity holds at every index. Strict monotonicity and disjointness quantify over every pair of indices.",
+      "scope_and_credit": "Section 1, p. 2, and §5, Theorem 17, p. 13. The authors are Clark Kimberling and Peter J. C. Moses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the equation gives a₀=2. The conditions introduce no additional hypothesis.",
+      "clause": "equation-and-initial-value",
+      "conclusion": "The hypotheses select exactly the §5 complementary recurrence. The universal conclusion applies to any solution of it.",
+      "definitions": "Natural-number addition and multiplication encode the equation on positive integer values, with exact zero-based indexing.",
+      "dependencies": "The ComplementarySolution structure packages these two fields with the six complementarity fields.",
+      "hypotheses": "Theorem 17 explicitly uses b₀=1 and aₙ=bₙ+b₂ₙ for all n≥0.",
+      "nonvacuity": "The proof constructs a solution and establishes that every solution has the same b by strict monotonicity and complementarity.",
+      "quantifiers": "The equation is required at every natural index n, including n=0.",
+      "scope_and_credit": "§5, pp. 12–13, Theorem 17. The cited 2019 Ilya Bogdanov MathOverflow answer establishes the supporting bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The published branch index lists use one-based Mathematica Position output in §7.4. Equation (16) and the program Table use the zero-based i. Shifting the enumerated positions by one preserves the limiting proportion. The displayed prefix skips two terms after 54, which can be recovered from the formula and A304800.",
+      "clause": "selected-terms-and-count",
+      "conclusion": "Finset.range and filter count the first N selected terms in the lower branch. The denominator is the number of selected terms.",
+      "definitions": "Equation (16) on p. 15 explicitly defines s(i)=b₃ᵢ₊₁. The lower branch is sᵢ=4i+2 from Theorem 17.",
+      "dependencies": "Finset.range, Finset.filter, Finset.card and real division. The target derives the block bounds through the recurrence rather than assuming them.",
+      "hypotheses": "The hypothesis is the complementary solution of the preceding clause. Theorem 17 derives the two allowed values.",
+      "nonvacuity": "The explicit solution has s₀=3 and s₁=6, with the first lower-branch position i=1.",
+      "quantifiers": "The count ranges over every prefix index i<N, exactly once.",
+      "scope_and_credit": "§5, equation (16), p. 15, and §7.4, p. 19. The lower-branch gap assertion in Conjecture 18 is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 real division is total in Lean. Its value has no effect on the atTop limit, whose positive-N terms use the stated ratio.",
+      "clause": "full-limit",
+      "conclusion": "The full real limit is exactly 2/5. Both language versions express that same assertion.",
+      "definitions": "Filter.Tendsto with atTop and the real neighborhood filter is ordinary convergence of the real-valued prefix proportions.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.SpecificLimits.Basic and Mathlib.Topology.Instances.Real.Lemmas.",
+      "hypotheses": "Only the complementary recurrence assumptions are used. The empirical bound 50000 in the paper does not restrict the conclusion.",
+      "nonvacuity": "The independently checked direct proof constructs the unique model and bounds the absolute centered count by N(2/3)^k+3^k for each k. Taking k and then N large proves the limit.",
+      "quantifiers": "The proposition quantifies over all complementary solutions, with N tending to infinity over the naturals.",
+      "scope_and_credit": "The complete Conjecture 19 on p. 15 is recorded as open-question, as posed in the 2021 journal article.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50e8e43cd8fd5a532398056ee79c7eb592c6a634db23ea53e472633ced080c8a",
+  "repository": "lean4human/L4H-20261208-205908-E8F4-kimberling-moses-conjecture-19",
+  "reviewer_operation": "site-review-Kn9lIQ_V7u9BvCxHGKVjFIvPaqVybHcw7zNwZKESK74",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently downloaded journal PDF has SHA-256 6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be. Section 1 and Theorem 17 specify the full recurrence and complementary positive-integer domains, including b₀=1. Equation (16) fixes the zero-indexed subsequence. Program 7.4 enumerates that subsequence from zero and returns one-based positions, explaining the printed index lists. Conjecture 19 asserts the limit over the selected terms; the real fraction in the frozen Lean definition matches it. Both language versions and the actual source-revision README and Target.lean agree with the original publication request. The catalog and same-source scopes were checked; Conjecture 18 is about consecutive-index gaps. Independent Lean 4.35.0 elaboration at the frozen Mathlib revision checks wishpool_solution : wishpool_target_prop with only propext, Classical.choice and Quot.sound.",
+  "source_digest": "84fef58be2a1533358ad605037e637e7cd88633a78a629e3c287519a5c08ec1e",
+  "target_id": "proposition"
+}
